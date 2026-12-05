@@ -5,7 +5,7 @@ this stuff is annoying bcs it accidentally enters my eyes.
 
 why dont u use other search engine?
 i still want benefits from personalized search results and so on.
-its much more effort for me to switch to another.
+its much more cost for me to switch to another.
 ### what works
 tested with Tampermonkey and firefox/chrome (archlinux)
 
