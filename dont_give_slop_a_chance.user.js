@@ -175,10 +175,47 @@
     return null;
   }
 
+  function getContainer2() {
+    const list = document.getElementsByTagName("div");
+
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      if (el.getAttribute("aria-label") !== "注目の結果") continue;
+      return el;
+    }
+
+    return null;
+  }
+
+  function getMain() {
+    const list = document.getElementsByTagName("div");
+    for (let i = 0; i < list.length; i++) {
+      const el = list[i];
+      if (el.getAttribute("role") !== "main") continue;
+      return el;
+    }
+    return null;
+  }
+
   function findCommonParent(a, b) {
+    if (!a || !b)
+      return null;
+
+    const main = getMain();
+    if (!main) {
+      alert("dropout: can't find main page container.");
+      return null;
+    }
+
     let p = a;
     while (p) {
-      if (p.contains(b)) { return p; }
+      if (p.contains(b)) {
+        if (p === main || p.contains(main)) {
+          /* ensure we never remove whole page. */
+          return null;
+        }
+        return p;
+      }
       p = p.parentElement;
     }
     return null;
@@ -242,22 +279,24 @@
   }
 
   function tryRemove() {
-    let m = getMark();
-    const b = getMoreBtn();
+    // this text is always there when there is AI overviews
+    // note in some layouts it won't share same parent with other anchors.
     const t = findDivText('AI による概要');
+
+    // other anchors. these may or may not exist
+    const m = getMark();
+    const l = getSpecialLink();
+    const b = getMoreBtn();
     const i = getIcon();
 
-    if (!m) {
-      m = getSpecialLink();
-    }
-
-    if (b && i) {
-      m = b;
-    }
-
     // main path
-    if (m && t) {
-      const p = findCommonParent(m, t);
+    if ((m || l || (b && i)) && t) {
+      let p = null;
+
+      if (b && i) p = findCommonParent(b, t);
+      if (!p) p = findCommonParent(m, t);
+      if (!p) p = findCommonParent(l, t);
+
       if (p) {
         p.remove();
         setPageHidden(false);
@@ -288,6 +327,21 @@
         p.remove();
         setPageHidden(false);
         bump("fallback");
+        return;
+      }
+    }
+
+    // the new layout observed as of 2026/12/05
+
+    const c2 = getContainer2();
+
+    if (t && i && c2 && (m || b)) {
+      if ((m && c2.contains(m)) ||
+          (b && c2.contains(b))) {
+        c2.remove();
+        t.remove(); i.remove();
+        setPageHidden(false);
+        bump("main");
         return;
       }
     }
