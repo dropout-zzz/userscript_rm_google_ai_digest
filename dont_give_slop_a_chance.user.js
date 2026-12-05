@@ -28,7 +28,9 @@
 
   // bg of the ✦ icon
   const fillLight = "rgb(49, 121, 237)";
+  const fillLight2 = "rgb(11, 87, 208)";
   const fillDark = "rgb(122, 172, 255)";
+  const fillDark2 = "rgb(168, 199, 250)";
 
   function isVisible(el) {
     if (!el) return false;
@@ -130,7 +132,11 @@
     for (let i = 0; i < svgs.length; i++) {
       const s = svgs[i];
 
-      if (s.getAttribute("width") !== "24px" || s.getAttribute("height") !== "24px") {
+      const width = getComputedStyle(s).width;
+      const height = getComputedStyle(s).height;
+
+      if ((width !== "24px" || height !== "24px") &&
+          (width !== "14px" || height !== "14px")) {
         continue;
       }
 
@@ -139,10 +145,15 @@
         const p = children[j];
 
         if (p.tagName !== "path") continue;
+
         if (p.getAttribute("d") !== pathD) continue;
 
         const fill = getComputedStyle(p).fill;
-        if (fill !== fillLight && fill !== fillDark) continue;
+        if (fill !== fillLight &&
+            fill !== fillLight2 &&
+            fill !== fillDark &&
+            fill !== fillDark2)
+          continue;
 
         return s;
       }
