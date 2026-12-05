@@ -43,8 +43,12 @@
 
   const isChrome = navigator.userAgent.includes("Safari");
 
+  function checkDark() {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
   function getMarkInternal(tagname) {
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = checkDark();
     const list = document.getElementsByTagName(tagname);
     for (let i = 0; i < list.length; i++) {
       const el = list[i];
@@ -129,6 +133,7 @@
 
   function getIcon() {
     const svgs = document.getElementsByTagName("svg");
+    const isDark = checkDark();
     for (let i = 0; i < svgs.length; i++) {
       const s = svgs[i];
 
@@ -149,10 +154,10 @@
         if (p.getAttribute("d") !== pathD) continue;
 
         const fill = getComputedStyle(p).fill;
-        if (fill !== fillLight &&
-            fill !== fillLight2 &&
-            fill !== fillDark &&
-            fill !== fillDark2)
+        if ((isDark || fill !== fillLight) &&
+            (isDark || fill !== fillLight2) &&
+            (!isDark || fill !== fillDark) &&
+            (!isDark || fill !== fillDark2))
           continue;
 
         return s;
