@@ -10,6 +10,8 @@ its much more cost for me to switch to another.
 tested with Tampermonkey and firefox/chrome (archlinux)
 
 only support Japanese locale, you could patch code but i wont maintain for now
+
+actively maintained browser environment: Firefox develop edition 150.0b3 (archlinux)
 ### what dont currently work
 * cannot yet detect some "People Also Ask" answers, which has no underlined link, highlighted text or disclaimer text
 * cannot remove titles of ai-generated "People Also Ask" answers
